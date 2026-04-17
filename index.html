@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golang Test - Logika</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; animation: fadeIn 0.3s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 min-h-screen text-slate-800">
+    <div class="max-w-4xl mx-auto py-10 px-4">
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl font-bold text-slate-900 mb-2">Pengetesan Algoritma Logika</h1>
+            <p class="text-slate-500">Pilih soal di bawah dan uji coba logika yang telah dibuat via Golang API</p>
+        </header>
+
+        <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+            <!-- Tabs -->
+            <div class="flex border-b border-slate-200 bg-slate-50/50">
+                <button onclick="switchTab(1)" id="tab-1" class="flex-1 py-4 text-sm font-semibold text-indigo-600 border-b-2 border-indigo-600 active-tab transition-colors">Soal 1: String Matching</button>
+                <button onclick="switchTab(2)" id="tab-2" class="flex-1 py-4 text-sm font-semibold text-slate-500 hover:text-slate-700 transition-colors">Soal 2: Kasir</button>
+                <button onclick="switchTab(3)" id="tab-3" class="flex-1 py-4 text-sm font-semibold text-slate-500 hover:text-slate-700 transition-colors">Soal 3: Validasi Kurung</button>
+                <button onclick="switchTab(4)" id="tab-4" class="flex-1 py-4 text-sm font-semibold text-slate-500 hover:text-slate-700 transition-colors">Soal 4: Kalkulasi Cuti</button>
+            </div>
+
+            <div class="p-6">
+                <!-- Soal 1 -->
+                <div id="content-1" class="tab-content active">
+                    <h2 class="text-xl font-bold mb-4">Soal 1: String Matching</h2>
+                    <p class="text-slate-600 mb-4 text-sm">Masukkan daftar string (pisahkan dengan baris baru). Algoritma akan mencari set string pertama yang cocok satu sama lain (case-insensitive).</p>
+                    <textarea id="s1-input" rows="5" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none mb-4" placeholder="Contoh:&#10;abcd&#10;acbd&#10;aaab&#10;acbd"></textarea>
+                    <button onclick="runSoal1()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Test Logika</button>
+                    <pre id="s1-result" class="mt-4 p-4 bg-slate-800 text-green-400 rounded-lg text-sm overflow-auto hidden"></pre>
+                </div>
+
+                <!-- Soal 2 -->
+                <div id="content-2" class="tab-content">
+                    <h2 class="text-xl font-bold mb-4">Soal 2: Logika Kasir / Pecahan Uang</h2>
+                    <div class="space-y-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Total Belanja (Rp)</label>
+                            <input type="number" id="s2-belanja" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" value="700649">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Uang yang Dibayar (Rp)</label>
+                            <input type="number" id="s2-bayar" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" value="800000">
+                        </div>
+                    </div>
+                    <button onclick="runSoal2()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Hitung Pecahan</button>
+                    <pre id="s2-result" class="mt-4 p-4 bg-slate-800 text-green-400 rounded-lg text-sm overflow-auto hidden"></pre>
+                </div>
+
+                <!-- Soal 3 -->
+                <div id="content-3" class="tab-content">
+                    <h2 class="text-xl font-bold mb-4">Soal 3: Validasi Kurung</h2>
+                    <p class="text-slate-600 mb-4 text-sm">Hanya boleh berisi karakter <code>&lt;&gt;{}[]</code>. Harus ditutup dengan karakter pasangannya dan tidak boleh mengurung jenis kurung lain dengan menyilang.</p>
+                    <input type="text" id="s3-input" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none mb-4" placeholder="{[<>{}]}">
+                    <button onclick="runSoal3()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Validasi Teks</button>
+                    <pre id="s3-result" class="mt-4 p-4 bg-slate-800 text-green-400 rounded-lg text-sm overflow-auto hidden"></pre>
+                </div>
+
+                <!-- Soal 4 -->
+                <div id="content-4" class="tab-content">
+                    <h2 class="text-xl font-bold mb-4">Soal 4: Kalkulasi Hak Cuti</h2>
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Jumlah Cuti Bersama</label>
+                            <input type="number" id="s4-bersama" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" value="7">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Durasi Cuti (Hari)</label>
+                            <input type="number" id="s4-durasi" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" value="1">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Join Karyawan</label>
+                            <input type="date" id="s4-join" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" value="2021-05-01">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-700 mb-1">Tanggal Rencana Cuti</label>
+                            <input type="date" id="s4-rencana" class="w-full border border-slate-300 rounded-lg p-3 text-sm focus:ring-2 focus:ring-indigo-500 outline-none" value="2021-07-05">
+                        </div>
+                    </div>
+                    <button onclick="runSoal4()" class="bg-indigo-600 text-white px-5 py-2.5 rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors">Cek Status Pengajuan</button>
+                    <pre id="s4-result" class="mt-4 p-4 bg-slate-800 text-green-400 rounded-lg text-sm overflow-auto hidden"></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('button[id^="tab-"]').forEach(el => {
+                el.classList.remove('text-indigo-600', 'border-b-2', 'border-indigo-600');
+                el.classList.add('text-slate-500');
+            });
+            
+            document.getElementById('content-' + tabId).classList.add('active');
+            let tabBtn = document.getElementById('tab-' + tabId);
+            tabBtn.classList.remove('text-slate-500');
+            tabBtn.classList.add('text-indigo-600', 'border-b-2', 'border-indigo-600');
+        }
+
+        async function postData(url, data) {
+            const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            return response.json();
+        }
+
+        function showResult(id, text) {
+            const el = document.getElementById(id);
+            el.innerHTML = text;
+            el.classList.remove('hidden');
+        }
+
+        async function runSoal1() {
+            let val = document.getElementById('s1-input').value.trim();
+            // split by newline and remove empty lines
+            let strings = val.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+            try {
+                let res = await postData('/api/soal1', { strings });
+                if (res.match_found) {
+                    showResult('s1-result', `✅ Ditemukan kecocokan pada indeks: <strong>${res.indices.join(' dan ')}</strong>`);
+                } else {
+                    showResult('s1-result', `❌ False (Tidak ada string yang cocok)`);
+                }
+            } catch (err) { showResult('s1-result', `Error: ${err.message}`); }
+        }
+
+        async function runSoal2() {
+            try {
+                let res = await postData('/api/soal2', {
+                    total_belanja: parseInt(document.getElementById('s2-belanja').value),
+                    dibayar: parseInt(document.getElementById('s2-bayar').value)
+                });
+                
+                if (!res.is_sesuai) {
+                    showResult('s2-result', `❌ ${res.pesan}`);
+                    return;
+                }
+                
+                let html = `✅ <strong>Kembalian:</strong> Rp ${res.kembalian.toLocaleString('id-ID')}<br><br><strong>Rincian Pecahan Uang:</strong><br>`;
+                res.pecahan_uang.forEach(p => {
+                    let tipe = p.pecahan >= 1000 ? (p.pecahan >= 50000 ? "lembar" : "lembar/koin") : "koin";
+                    html += `&bull; ${p.jumlah} ${tipe} Rp ${p.pecahan.toLocaleString('id-ID')}<br>`;
+                });
+                showResult('s2-result', html);
+                
+            } catch (err) { showResult('s2-result', `Error: ${err.message}`); }
+        }
+
+        async function runSoal3() {
+            try {
+                let res = await postData('/api/validasi-kurung', {
+                    text: document.getElementById('s3-input').value
+                });
+                if (res.is_valid) {
+                    showResult('s3-result', `✅ Format kurung <strong>Valid (TRUE)</strong>`);
+                } else {
+                    showResult('s3-result', `❌ Format kurung <strong>Tidak Valid (FALSE)</strong>`);
+                }
+            } catch (err) { showResult('s3-result', `Error: ${err.message}`); }
+        }
+
+        async function runSoal4() {
+            try {
+                let res = await postData('/api/soal4', {
+                    jumlah_cuti_bersama: parseInt(document.getElementById('s4-bersama').value),
+                    tanggal_join: document.getElementById('s4-join').value,
+                    tanggal_rencana: document.getElementById('s4-rencana').value,
+                    durasi_cuti: parseInt(document.getElementById('s4-durasi').value)
+                });
+                
+                if (res.boleh_cuti) {
+                    showResult('s4-result', `✅ <strong>Boleh Cuti (TRUE)</strong>`);
+                } else {
+                    showResult('s4-result', `❌ <strong>Tidak Boleh Cuti (FALSE)</strong><br>Alasan: ${res.alasan}`);
+                }
+            } catch (err) { showResult('s4-result', `Error: ${err.message}`); }
+        }
+    </script>
+</body>
+</html>
